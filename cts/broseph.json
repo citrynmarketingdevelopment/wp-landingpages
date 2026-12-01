@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "site": "cts",
+  "site_url": "https://communitytree.com",
+  "rest_base": "https://communitytree.com/wp-json/broseph/v1",
+  "site_id": "204421ff-ef2e-4696-8170-8540fcf44daf",
+  "env_file": ".env.broseph",
+  "github": {
+    "owner": "citrynmarketingdevelopment",
+    "repo": "wp-landingpages",
+    "branch": "main",
+    "base_path": "cts/"
+  },
+  "defaults": {
+    "render_mode": "theme_wrapped",
+    "render_position": "replace",
+    "full_width_content": true,
+    "full_page_canvas": false,
+    "seo_plugin": "auto"
+  }
+}
