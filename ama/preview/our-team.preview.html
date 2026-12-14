@@ -15,7 +15,7 @@
 <!-- ==========================================================================
      GENERATED FILE - DO NOT EDIT. Edit ama/our-team.html instead, then re-run:
          python ama/preview/build.py
-     Source marker: webhook retrigger 2026-07-08d
+     Source marker: webhook retrigger 2026-12-14-team
      ==========================================================================
      This preview has no Divi and no GitPress managed header/footer, so it is
      a layout and content check only. Divi ships global !important rules on
@@ -29,7 +29,7 @@
      in ama/ keep the real WordPress permalinks.
 -->
 
-<!-- webhook retrigger 2026-07-08d -->
+<!-- webhook retrigger 2026-12-14-team -->
 <style>
   /* Single-family imports with NO "&" - WordPress encodes "&" to "&amp;",
      which breaks multi-family @import URLs on the live site. */
@@ -298,27 +298,6 @@
     object-fit: cover;
   }
 
-  .ama-team .ph-mark {
-    display: grid;
-    place-items: center;
-    gap: 10px;
-    text-align: center;
-    padding: 24px;
-  }
-
-  .ama-team .ph-mark svg {
-    width: 64px;
-    height: 64px;
-    color: var(--peri);
-  }
-
-  .ama-team .ph-mark span {
-    font-family: 'Faustina', Georgia, serif;
-    font-style: italic;
-    font-size: 1.05rem;
-    color: var(--peri-deep) !important;
-  }
-
   /* ---------- SECTION SHELL ---------- */
   .ama-team .section {
     padding: 44px 0;
@@ -343,58 +322,54 @@
     font-size: 1.05rem;
   }
 
-  /* ---------- EXECUTIVE DIRECTOR SPOTLIGHT ---------- */
-  .ama-team .ed-card {
+  /* ---------- FEATURED PROFILES ---------- */
+  .ama-team .featured-grid {
     display: grid;
-    grid-template-columns: 380px 1fr;
-    gap: 56px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 30px;
     align-items: start;
-    background: var(--white);
-    border: 1px solid var(--line);
-    border-radius: 30px;
-    padding: 54px;
-    box-shadow: var(--card-shadow);
-    position: relative;
-    overflow: hidden;
   }
 
-  .ama-team .ed-card::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: radial-gradient(560px 300px at 0% 0%, rgba(153, 157, 206, .10), rgba(153, 157, 206, 0) 60%);
-    pointer-events: none;
+  .ama-team .featured-heading {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
   }
 
-  .ama-team .ed-photo {
-    position: relative;
-  }
-
-  .ama-team .ed-photo .ph-frame {
+  .ama-team .featured-heading .ph-frame {
+    width: 152px;
     aspect-ratio: 4 / 5;
+    flex: none;
   }
 
-  .ama-team .ed-photo::after {
-    content: '';
-    position: absolute;
-    inset: -14px -14px auto auto;
-    width: 92px;
-    height: 92px;
-    border-radius: 50%;
-    border: 1px dashed rgba(203, 169, 107, .8);
-    pointer-events: none;
+  .ama-team .featured-heading .identity {
+    flex: 1 1 175px;
+    min-width: 0;
   }
 
-  .ama-team .ed-body h3 {
-    font-size: clamp(1.9rem, 3.4vw, 2.5rem);
-    font-weight: 600;
+  .ama-team .featured-heading h2 {
+    font-size: clamp(1.65rem, 3vw, 2.1rem);
+    line-height: 1.12;
+    margin-bottom: 10px;
     color: var(--ink) !important;
-    line-height: 1.15;
-    margin: 14px 0 6px;
   }
 
-  .ama-team .ed-body .bio p {
-    margin-top: 18px;
+  .ama-team .featured-heading .role-badge {
+    font-size: .69rem;
+    letter-spacing: .10em;
+    line-height: 1.5;
+    padding: 6px 12px;
+  }
+
+  .ama-team .featured-intro {
+    margin-top: 20px;
+  }
+
+  @media (max-width: 850px) {
+    .ama-team .featured-grid {
+      grid-template-columns: 1fr;
+    }
   }
 
   .ama-team .bio p strong {
@@ -451,25 +426,6 @@
     flex: 0 0 auto;
     border-radius: 999px 999px 18px 18px;
     box-shadow: 0 10px 26px rgba(102, 106, 160, .16);
-  }
-
-  .ama-team .board-top .ph-mark {
-    padding: 8px;
-  }
-
-  .ama-team .board-top .ph-mark svg {
-    width: 34px;
-    height: 34px;
-  }
-
-  .ama-team .board-top .ph-mark span {
-    font-family: 'Work Sans', Helvetica, Arial, sans-serif;
-    font-size: .72rem;
-    font-style: normal;
-    font-weight: 700;
-    letter-spacing: .08em;
-    line-height: 1.25;
-    text-transform: uppercase;
   }
 
   .ama-team .board-top h3,
@@ -586,15 +542,15 @@
     margin-top: 4px;
   }
 
-  .ama-team .board-card[open] .board-summary .bio-toggle-more {
+  .ama-team details[open] > .board-summary .bio-toggle-more {
     display: none;
   }
 
-  .ama-team .board-card[open] .board-summary .bio-toggle-less {
+  .ama-team details[open] > .board-summary .bio-toggle-less {
     display: inline;
   }
 
-  .ama-team .board-card[open] .board-summary .bio-toggle svg {
+  .ama-team details[open] > .board-summary .bio-toggle svg {
     transform: rotate(180deg);
   }
 
@@ -653,17 +609,6 @@
 
   /* ---------- RESPONSIVE ---------- */
   @media (max-width: 980px) {
-    .ama-team .ed-card {
-      grid-template-columns: 1fr;
-      gap: 38px;
-      padding: 40px 32px;
-    }
-
-    .ama-team .ed-photo {
-      max-width: 340px;
-      margin: 0 auto;
-    }
-
     .ama-team .board-grid {
       grid-template-columns: 1fr;
     }
@@ -724,44 +669,95 @@
     </div>
   </section>
 
-  <!-- ============ EXECUTIVE DIRECTOR ============ -->
-  <section class="section">
+  <!-- ============ FEATURED TEAM MEMBERS ============ -->
+  <section class="section" aria-label="Featured team members">
     <div class="wrap">
-      <div class="ed-card" data-reveal>
-        <div class="ed-photo">
-          <div class="ph-frame">
-            <img src="https://ameliamolloysangels.com/wp-content/uploads/2022/07/ashley.jpg" alt="Ashley Antongiovanni, Founder and Executive Director of Amelia Molloy's Angels">
+      <div class="featured-grid">
+        <div class="board-card" data-reveal>
+          <div class="featured-heading">
+            <div class="ph-frame">
+              <img src="https://raw.githubusercontent.com/citrynmarketingdevelopment/wp-landingpages/main/ama/assets/team/ashley.webp" width="480" height="600" alt="Ashley Antongiovanni" loading="lazy">
+            </div>
+            <div class="identity">
+              <h2 id="team-ashley">Ashley Antongiovanni</h2>
+              <span class="role-badge">Founder &amp; Executive Director</span>
+            </div>
           </div>
+          <p class="featured-intro">Ashley founded Amelia Molloy&rsquo;s Angels in memory of her daughter. She leads the grants, support groups, and partnerships that help families facing infertility.</p>
+          <details>
+            <summary class="board-summary" aria-describedby="team-ashley">
+              <span class="bio-toggle">
+                <span class="bio-toggle-more">Read more</span>
+                <span class="bio-toggle-less">Read less</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+              </span>
+            </summary>
+            <div class="bio">
+              <p>Ashley Antongiovanni is the Founder and Executive Director of Amelia Molloy&rsquo;s Angels. Since
+                beginning her career in the medical field in 2006, Ashley has devoted her life to caring for others,
+                developing a deep passion for advocacy, and compassion. Today, she combines her healthcare experience
+                with nonprofit leadership to oversee the organization&rsquo;s vision, fundraising, community
+                partnerships, volunteer engagement, family grant program, support groups, comfort kits, and advocacy
+                efforts, all with the goal of ensuring no couple has to face infertility alone.</p>
+              <p>Ashley and her husband, Michael, were married in 2020. After experiencing infertility and the
+                heartbreaking loss of their daughter, Amelia, during pregnancy, they felt God calling them to transform
+                their pain into purpose. Amelia Molloy&rsquo;s Angels was founded in Amelia&rsquo;s honor to provide the
+                emotional, physical, financial, and spiritual support they wished had existed during their own journey.
+                Through her legacy, the organization is breaking the stigma surrounding infertility, restoring hope, and
+                helping families pursue their dreams of parenthood.</p>
+              <p>While Ashley is grateful for every milestone the organization has achieved, what means the most to her
+                cannot be measured in numbers. Seeing couples find hope again, celebrating pregnancies and births,
+                hearing someone say they finally feel understood, and witnessing a community rally around families in
+                their darkest moments are the accomplishments she treasures most. She believes infertility is far more
+                than a medical diagnosis, it touches every aspect of a person&rsquo;s life and that every couple deserves
+                to be met with compassion, dignity, and unwavering support.</p>
+              <p>Above all, <strong>Ashley believes hope is at the heart of everything Amelia Molloy&rsquo;s Angels
+                does</strong>. She is passionate about reminding couples that their story matters, that they are never
+                alone, and that even in life&rsquo;s greatest heartbreak, God can bring healing, purpose, and beauty from
+                the ashes. It is her greatest privilege to carry on Amelia&rsquo;s legacy by helping others find hope
+                and, ultimately, the gift of family.</p>
+            </div>
+          </details>
         </div>
 
-        <div class="ed-body">
-          <span class="role-badge">Founder &amp; Executive Director</span>
-          <h3>Ashley Antongiovanni</h3>
-          <div class="bio">
-            <p>Ashley Antongiovanni is the Founder and Executive Director of Amelia Molloy&rsquo;s Angels. Since
-              beginning her career in the medical field in 2006, Ashley has devoted her life to caring for others,
-              developing a deep passion for advocacy, and compassion. Today, she combines her healthcare experience
-              with nonprofit leadership to oversee the organization&rsquo;s vision, fundraising, community
-              partnerships, volunteer engagement, family grant program, support groups, comfort kits, and advocacy
-              efforts, all with the goal of ensuring no couple has to face infertility alone.</p>
-            <p>Ashley and her husband, Michael, were married in 2020. After experiencing infertility and the
-              heartbreaking loss of their daughter, Amelia, during pregnancy, they felt God calling them to transform
-              their pain into purpose. Amelia Molloy&rsquo;s Angels was founded in Amelia&rsquo;s honor to provide the
-              emotional, physical, financial, and spiritual support they wished had existed during their own journey.
-              Through her legacy, the organization is breaking the stigma surrounding infertility, restoring hope, and
-              helping families pursue their dreams of parenthood.</p>
-            <p>While Ashley is grateful for every milestone the organization has achieved, what means the most to her
-              cannot be measured in numbers. Seeing couples find hope again, celebrating pregnancies and births,
-              hearing someone say they finally feel understood, and witnessing a community rally around families in
-              their darkest moments are the accomplishments she treasures most. She believes infertility is far more
-              than a medical diagnosis, it touches every aspect of a person&rsquo;s life and that every couple deserves
-              to be met with compassion, dignity, and unwavering support.</p>
-            <p>Above all, <strong>Ashley believes hope is at the heart of everything Amelia Molloy&rsquo;s Angels
-              does</strong>. She is passionate about reminding couples that their story matters, that they are never
-              alone, and that even in life&rsquo;s greatest heartbreak, God can bring healing, purpose, and beauty from
-              the ashes. It is her greatest privilege to carry on Amelia&rsquo;s legacy by helping others find hope
-              and, ultimately, the gift of family.</p>
+        <div class="board-card" data-reveal>
+          <div class="featured-heading">
+            <div class="ph-frame">
+              <img src="https://raw.githubusercontent.com/citrynmarketingdevelopment/wp-landingpages/main/ama/assets/team/haley.webp" width="480" height="600" alt="Haley Hough" loading="lazy">
+            </div>
+            <div class="identity">
+              <h2 id="team-haley">Haley Hough</h2>
+              <span class="role-badge">Program &amp; Fundraising Coordinator</span>
+            </div>
           </div>
+          <p class="featured-intro">Haley plans fundraising events and connects donors and community partners with opportunities to support families facing infertility.</p>
+          <details>
+            <summary class="board-summary" aria-describedby="team-haley">
+              <span class="bio-toggle">
+                <span class="bio-toggle-more">Read more</span>
+                <span class="bio-toggle-less">Read less</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+              </span>
+            </summary>
+            <div class="bio">
+              <p>As the Project &amp; Fundraising Coordinator for Amelia Molloy&rsquo;s Angels, I help plan and execute
+                fundraising events, coordinate projects, build relationships with donors and community partners, and
+                support initiatives that further our mission of providing hope and financial assistance to families
+                facing infertility. I also help raise awareness and create meaningful opportunities for our community to
+                get involved and make a lasting impact.</p>
+              <p>In addition to my role with Amelia Molloy&rsquo;s Angels, I have been a licensed hairstylist for over
+                11 years and have owned my own salon studio since I was 21 years old. Building my business taught me the
+                importance of hard work, perseverance, and creating genuine relationships, skills I now bring to the
+                nonprofit world.</p>
+              <p>One of my proudest accomplishments is becoming a business owner at a young age and having the
+                opportunity to use my experience and passion to help raise awareness for infertility through Amelia
+                Molloy&rsquo;s Angels. Infertility advocacy is important to me because no family should have to navigate
+                such a difficult journey alone. Every family deserves hope, compassion, and support.</p>
+              <p><strong>The part of our mission that resonates with me most is giving hope to families</strong> through
+                financial assistance, community, and encouragement. Knowing our work can make a meaningful difference in
+                someone&rsquo;s journey is what inspires me every day.</p>
+            </div>
+          </details>
         </div>
       </div>
     </div>
@@ -866,7 +862,7 @@
           <summary class="board-summary">
             <span class="board-top">
               <span class="ph-frame">
-                <img src="https://ameliamolloysangels.com/wp-content/uploads/2022/07/Mike.jpg" alt="Michael Antongiovanni, Board Member" loading="lazy">
+                <img src="https://raw.githubusercontent.com/citrynmarketingdevelopment/wp-landingpages/main/ama/assets/team/michael.webp" alt="Michael Antongiovanni, Board Member" loading="lazy">
               </span>
               <span>
                 <span class="board-name">Michael</span>
@@ -969,7 +965,7 @@
           <summary class="board-summary">
             <span class="board-top">
               <span class="ph-frame">
-                <span class="ph-mark" aria-hidden="true"><span>Coming Soon</span></span>
+                <img src="https://raw.githubusercontent.com/citrynmarketingdevelopment/wp-landingpages/main/ama/assets/team/jannessie.webp" alt="Jannessie Barajas, Board Member" loading="lazy">
               </span>
               <span>
                 <span class="board-name">Jannessie</span>
@@ -996,44 +992,6 @@
               inspired to give back</strong> to the organization that supported her when she needed it most. She is
               passionate about helping create meaningful programs and resources that remind families they are never
               alone and that hope is always possible.</p>
-          </div>
-        </details>
-
-        <details class="board-card" data-reveal>
-          <summary class="board-summary">
-            <span class="board-top">
-              <span class="ph-frame">
-                <span class="ph-mark" aria-hidden="true"><span>Coming Soon</span></span>
-              </span>
-              <span>
-                <span class="board-name">Haley</span>
-                <span class="role-badge">Program &amp; Fundraising Coordinator</span>
-              </span>
-            </span>
-            <span class="bio-preview">As Program &amp; Fundraising Coordinator, Haley Hough plans events and builds donor relationships, bringing over 11 years of small-business experience to helping families find hope and support.</span>
-            <span class="bio-toggle">
-              <span class="bio-toggle-more">Learn more</span>
-              <span class="bio-toggle-less">Show less</span>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
-            </span>
-          </summary>
-          <div class="bio bio-full">
-            <p>As the Project &amp; Fundraising Coordinator for Amelia Molloy&rsquo;s Angels, I help plan and execute
-              fundraising events, coordinate projects, build relationships with donors and community partners, and
-              support initiatives that further our mission of providing hope and financial assistance to families
-              facing infertility. I also help raise awareness and create meaningful opportunities for our community to
-              get involved and make a lasting impact.</p>
-            <p>In addition to my role with Amelia Molloy&rsquo;s Angels, I have been a licensed hairstylist for over
-              11 years and have owned my own salon studio since I was 21 years old. Building my business taught me the
-              importance of hard work, perseverance, and creating genuine relationships, skills I now bring to the
-              nonprofit world.</p>
-            <p>One of my proudest accomplishments is becoming a business owner at a young age and having the
-              opportunity to use my experience and passion to help raise awareness for infertility through Amelia
-              Molloy&rsquo;s Angels. Infertility advocacy is important to me because no family should have to navigate
-              such a difficult journey alone. Every family deserves hope, compassion, and support.</p>
-            <p><strong>The part of our mission that resonates with me most is giving hope to families</strong> through
-              financial assistance, community, and encouragement. Knowing our work can make a meaningful difference in
-              someone&rsquo;s journey is what inspires me every day.</p>
           </div>
         </details>
 
