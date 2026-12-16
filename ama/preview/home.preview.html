@@ -15,7 +15,7 @@
 <!-- ==========================================================================
      GENERATED FILE - DO NOT EDIT. Edit ama/home.html instead, then re-run:
          python ama/preview/build.py
-     Source marker: webhook retrigger 2026-12-16-home-a
+     Source marker: webhook retrigger 2026-12-16-home-b
      ==========================================================================
      This preview has no Divi and no GitPress managed header/footer, so it is
      a layout and content check only. Divi ships global !important rules on
@@ -29,7 +29,7 @@
      in ama/ keep the real WordPress permalinks.
 -->
 
-<!-- webhook retrigger 2026-12-16-home-a -->
+<!-- webhook retrigger 2026-12-16-home-b -->
 <style>
   /* Single-family imports with NO "&" - WordPress encodes "&" to "&amp;",
      which breaks multi-family @import URLs on the live site. */
@@ -481,23 +481,27 @@
   .ama-home .video-poster {
     display: block;
     position: relative;
-    list-style: none;
-    cursor: pointer;
-  }
-
-  .ama-home .video-poster::-webkit-details-marker {
-    display: none;
-  }
-
-  .ama-home .video-player:not([open]) .video-poster {
     aspect-ratio: 16 / 9;
   }
 
-  .ama-home .featured .video-player:not([open]) .video-poster {
+  .ama-home .video-toggle::-webkit-details-marker {
+    display: none;
+  }
+
+  .ama-home .video-toggle {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    cursor: pointer;
+    list-style: none;
+  }
+
+  .ama-home .featured .video-poster {
     aspect-ratio: 16 / 9.5;
   }
 
-  .ama-home .video-poster:focus-visible {
+  .ama-home .video-toggle:focus-visible,
+  .ama-home .video-fallback:focus-visible {
     outline: 3px solid var(--gold-soft);
     outline-offset: -6px;
   }
@@ -623,18 +627,18 @@
     display: none;
   }
 
-  /* Keep the player and both controls inside its original card. */
-  .ama-home .video-player[open] {
-    position: relative;
-    background: #2A2D59;
-  }
-
-  .ama-home .video-player[open] .video-poster::after,
-  .ama-home .video-player[open] .video-poster > :not(.video-close-label) {
+  .ama-home .video-player:not(:has(iframe)),
+  .ama-home .video-tile:has(.video-player[open] iframe) .video-poster,
+  .ama-home .video-player[open] .video-open-label,
+  .ama-home .video-player:has(iframe):not([open]) + .video-fallback {
     display: none;
   }
 
-  .ama-home .video-player[open] .video-poster,
+  .ama-home .video-player[open] .video-close-label {
+    display: inline;
+  }
+
+  .ama-home .video-player[open] .video-toggle,
   .ama-home .video-fallback {
     display: flex;
     align-items: center;
@@ -646,28 +650,30 @@
     color: var(--white) !important;
   }
 
-  .ama-home .video-player[open] .video-poster {
-    position: absolute;
-    right: 0;
-    bottom: 0;
+  .ama-home .video-player[open] .video-toggle {
+    inset: auto 0 0 auto;
     width: 44%;
     height: 52px;
     background: var(--peri-ink);
   }
 
-  .ama-home .video-player[open] .video-close-label {
-    display: inline;
-  }
-
   .ama-home .video-fallback {
     width: 56%;
+    background: #2A2D59;
     text-decoration: underline;
     text-underline-offset: 3px;
   }
 
-  .ama-home .video-player[open] .video-poster:hover,
-  .ama-home .video-fallback:hover {
-    background: var(--peri-deep);
+  /* When GitPress removes the iframe, the whole poster links to the video. */
+  .ama-home .video-player:not(:has(iframe)) + .video-fallback {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    width: 100%;
+    align-items: flex-start;
+    justify-content: flex-end;
+    padding: 12px 16px;
+    background: linear-gradient(to bottom, rgba(0, 0, 0, .62), transparent 32%);
   }
 
   /* ---------- MISSION + SCRIPTURE ---------- */
@@ -1279,22 +1285,24 @@
             </div>
 
             <div class="video-tile featured hero-video" data-reveal>
+              <div class="video-poster" aria-hidden="true">
+                <img src="https://img.youtube.com/vi/XNHDlIijBq4/maxresdefault.jpg" data-fallback="https://img.youtube.com/vi/XNHDlIijBq4/hqdefault.jpg" alt="" aria-hidden="true" loading="lazy">
+                <span class="play-orb" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg>
+                </span>
+                <span class="video-caption" aria-hidden="true">
+                  <span class="kicker">Our Story</span>
+                  <span class="title">We Help Create Families</span>
+                </span>
+              </div>
               <details class="video-player" name="ama-video-player">
-                <summary class="video-poster">
-                  <img src="https://img.youtube.com/vi/XNHDlIijBq4/maxresdefault.jpg" data-fallback="https://img.youtube.com/vi/XNHDlIijBq4/hqdefault.jpg" alt="" aria-hidden="true" loading="lazy">
-                  <span class="play-orb" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg>
-                  </span>
-                  <span class="video-caption" aria-hidden="true">
-                    <span class="kicker">Our Story</span>
-                    <span class="title">We Help Create Families</span>
-                  </span>
+                <summary class="video-toggle">
                   <span class="video-open-label">Play video: We Help Create Families</span>
                   <span class="video-close-label">Close video</span>
                 </summary>
                 <iframe src="https://www.youtube-nocookie.com/embed/XNHDlIijBq4?rel=0&amp;playsinline=1" data-autoplay-src="https://www.youtube-nocookie.com/embed/XNHDlIijBq4?rel=0&amp;playsinline=1&amp;autoplay=1" title="We Help Create Families" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-                <a class="video-fallback" href="https://www.youtube.com/watch?v=XNHDlIijBq4" target="_blank" rel="noopener">Watch on YouTube</a>
               </details>
+              <a class="video-fallback" href="https://www.youtube.com/watch?v=XNHDlIijBq4" aria-label="Watch We Help Create Families on YouTube in a new tab" target="_blank" rel="noopener">Watch on YouTube</a>
             </div>
           </div>
 
@@ -1377,41 +1385,45 @@
       <div class="cinema-grid">
         <div class="cinema-side">
           <div class="video-tile compact" data-reveal>
+            <div class="video-poster" aria-hidden="true">
+              <img src="https://img.youtube.com/vi/5VgeKBIdCYc/maxresdefault.jpg" data-fallback="https://img.youtube.com/vi/5VgeKBIdCYc/hqdefault.jpg" alt="" aria-hidden="true" loading="lazy">
+              <span class="play-orb" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg>
+              </span>
+              <span class="video-caption" aria-hidden="true">
+                <span class="kicker">Awareness</span>
+                <span class="title">1 in 6 - You Are Not Alone</span>
+              </span>
+            </div>
             <details class="video-player portrait" name="ama-video-player">
-              <summary class="video-poster">
-                <img src="https://img.youtube.com/vi/5VgeKBIdCYc/maxresdefault.jpg" data-fallback="https://img.youtube.com/vi/5VgeKBIdCYc/hqdefault.jpg" alt="" aria-hidden="true" loading="lazy">
-                <span class="play-orb" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg>
-                </span>
-                <span class="video-caption" aria-hidden="true">
-                  <span class="kicker">Awareness</span>
-                  <span class="title">1 in 6 - You Are Not Alone</span>
-                </span>
+              <summary class="video-toggle">
                 <span class="video-open-label">Play video: 1 in 6 - You Are Not Alone</span>
                 <span class="video-close-label">Close video</span>
               </summary>
               <iframe src="https://www.youtube-nocookie.com/embed/5VgeKBIdCYc?rel=0&amp;playsinline=1" data-autoplay-src="https://www.youtube-nocookie.com/embed/5VgeKBIdCYc?rel=0&amp;playsinline=1&amp;autoplay=1" title="1 in 6 - You Are Not Alone" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-              <a class="video-fallback" href="https://www.youtube.com/shorts/5VgeKBIdCYc" target="_blank" rel="noopener">Watch on YouTube</a>
             </details>
+            <a class="video-fallback" href="https://www.youtube.com/shorts/5VgeKBIdCYc" aria-label="Watch 1 in 6 - You Are Not Alone on YouTube in a new tab" target="_blank" rel="noopener">Watch on YouTube</a>
           </div>
 
           <div class="video-tile compact" data-reveal>
+            <div class="video-poster" aria-hidden="true">
+              <img src="https://img.youtube.com/vi/1VkMc7qJV7U/maxresdefault.jpg" data-fallback="https://img.youtube.com/vi/1VkMc7qJV7U/hqdefault.jpg" alt="" aria-hidden="true" loading="lazy">
+              <span class="play-orb" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg>
+              </span>
+              <span class="video-caption" aria-hidden="true">
+                <span class="kicker">Community</span>
+                <span class="title">2026 Gala Highlights</span>
+              </span>
+            </div>
             <details class="video-player" name="ama-video-player">
-              <summary class="video-poster">
-                <img src="https://img.youtube.com/vi/1VkMc7qJV7U/maxresdefault.jpg" data-fallback="https://img.youtube.com/vi/1VkMc7qJV7U/hqdefault.jpg" alt="" aria-hidden="true" loading="lazy">
-                <span class="play-orb" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg>
-                </span>
-                <span class="video-caption" aria-hidden="true">
-                  <span class="kicker">Community</span>
-                  <span class="title">2026 Gala Highlights</span>
-                </span>
+              <summary class="video-toggle">
                 <span class="video-open-label">Play video: 2026 Gala Highlights</span>
                 <span class="video-close-label">Close video</span>
               </summary>
               <iframe src="https://www.youtube-nocookie.com/embed/1VkMc7qJV7U?rel=0&amp;playsinline=1" data-autoplay-src="https://www.youtube-nocookie.com/embed/1VkMc7qJV7U?rel=0&amp;playsinline=1&amp;autoplay=1" title="2026 Gala Highlights" loading="lazy" allow="autoplay; fullscreen; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-              <a class="video-fallback" href="https://www.youtube.com/watch?v=1VkMc7qJV7U" target="_blank" rel="noopener">Watch on YouTube</a>
             </details>
+            <a class="video-fallback" href="https://www.youtube.com/watch?v=1VkMc7qJV7U" aria-label="Watch 2026 Gala Highlights on YouTube in a new tab" target="_blank" rel="noopener">Watch on YouTube</a>
           </div>
         </div>
       </div>
@@ -1577,7 +1589,7 @@
       if (player.getAttribute('data-video-ready') === 'true') { return; }
       player.setAttribute('data-video-ready', 'true');
 
-      var img = player.querySelector('.video-poster img');
+      var img = player.parentElement.querySelector('.video-poster img');
       if (img) {
         img.addEventListener('error', function () {
           var fb = img.getAttribute('data-fallback');
