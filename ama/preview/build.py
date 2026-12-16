@@ -176,12 +176,14 @@ def localize_links(partial: str) -> str:
     The partials use WordPress permalinks (/our-programs/comfort-kits/), which
     do not resolve when a preview is opened from the filesystem. Rewriting only
     the hrefs whose slug maps to a page we build keeps the preview clickable.
-    Everything else - unbuilt site pages, anchors, mailto, tel, external - is
-    left exactly as written so broken links still show up as broken.
+    Use local sponsor and kit images to review them before pushing to GitHub.
     """
     by_slug = {SLUGS[page].split()[0]: preview_name(page) for page in PAGES}
     for slug, target in by_slug.items():
         partial = partial.replace(f'href="{slug}"', f'href="{target}"')
+    assets = "https://raw.githubusercontent.com/citrynmarketingdevelopment/wp-landingpages/main/ama/assets"
+    for folder in ("sponsors", "comfort-kits"):
+        partial = partial.replace(f'src="{assets}/{folder}/', f'src="../assets/{folder}/')
     return partial
 
 
