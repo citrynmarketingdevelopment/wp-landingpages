@@ -184,6 +184,9 @@ def localize_links(partial: str) -> str:
     assets = "https://raw.githubusercontent.com/citrynmarketingdevelopment/wp-landingpages/main/ama/assets"
     for folder in ("sponsors", "comfort-kits"):
         partial = partial.replace(f'src="{assets}/{folder}/', f'src="../assets/{folder}/')
+    if 'data-ama-popup="' in partial:
+        # WordPress loads this script through Divi Integration.
+        partial += '\n<script defer src="../assets/js/program-popups.js"></script>'
     return partial
 
 
