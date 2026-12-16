@@ -1,0 +1,20 @@
+/* Match the Home Dev hero on Alpha Nova's existing homepage. */
+.page-id-6701 .an-home-hero .an-home-row-hero-headline-and-results {
+  width: 90%;
+  max-width: 1140px;
+}
+
+/* Override legacy .et_pb_text_2 rules, including the first item's spacing. */
+.page-id-6701 .an-home-hero .an-home-text-manufacturing-results .et_pb_text_inner ul > li {
+  font-size: inherit !important;
+  line-height: inherit;
+  margin: 0 !important;
+}
+
+/* Preserve the dev page's mobile list typography. */
+@media (max-width: 767px) {
+  .page-id-6701 .an-home-hero .an-home-text-manufacturing-results .et_pb_text_inner ul > li {
+    font-size: 24px !important;
+    line-height: 39px !important;
+  }
+}
